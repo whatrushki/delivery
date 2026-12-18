@@ -45,6 +45,39 @@
           "action_url": {
             "type": "string"
           },
+          "deep_link": {
+            "type": "string"
+          },
+          "send_push": {
+            "type": "boolean",
+            "default": false
+          },
+          "push": {
+            "type": "object",
+            "properties": {
+              "enabled": { "type": "boolean", "default": false },
+              "title": { "type": "string" },
+              "message": { "type": "string" }
+            }
+          },
+          "show_prompt_sheet": {
+            "type": "boolean",
+            "default": false
+          },
+          "prompt": {
+            "type": "object",
+            "properties": {
+              "enabled": { "type": "boolean", "default": false },
+              "action_title": { "type": "string" },
+              "later_title": { "type": "string" },
+              "dismiss_title": { "type": "string" },
+              "cooldown_hours": { "type": "integer", "minimum": 1 }
+            }
+          },
+          "home_banner": {
+            "type": "boolean",
+            "default": false
+          },
           "starts_at": {
             "type": "string",
             "format": "date-time"

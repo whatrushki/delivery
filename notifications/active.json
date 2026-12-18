@@ -10,6 +10,22 @@
       "message": "Займёт ~25 секунд: подскажи, откуда ты и как оцениваешь приложение.",
       "icon": "poll",
       "action_title": "Пройти опрос",
+      "deep_link": "whatschedule://survey/audience_feedback_2026_12",
+      "send_push": true,
+      "push": {
+        "enabled": true,
+        "title": "Короткий опрос о WHAT Schedule",
+        "message": "Займёт ~25 секунд: подскажи, из какого ты вуза и что думаешь о приложении!"
+      },
+      "show_prompt_sheet": true,
+      "prompt": {
+        "enabled": true,
+        "action_title": "Пройти опрос",
+        "later_title": "Позже",
+        "dismiss_title": "Не показывать",
+        "cooldown_hours": 24
+      },
+      "home_banner": true,
       "starts_at": "2026-12-16T00:00:00Z",
       "expires_at": "2027-01-06T23:59:59Z",
       "dismissible": true,
