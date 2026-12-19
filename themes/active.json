@@ -1,11 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T13:55:00Z",
+  "updated_at": "2026-12-19T11:30:00Z",
   "themes": [
     {
       "id": "christmas_new_year",
       "title": "Новогоднее оформление",
       "priority": 10,
+      "revision": 7,
       "recurring_window": {
         "start_month": 12,
         "start_day": 1,
@@ -15,240 +16,1048 @@
       "scene": {
         "layers": [
           {
+            "layer_type": "ambient_glow",
+            "id": "winter_aurora_glow",
+            "plane": "background",
+            "requires_animation": false,
+            "orbs": [
+              {
+                "x_ratio": 0.22,
+                "y_ratio": 0.06,
+                "radius_ratio": 0.85,
+                "color": {
+                  "light": "#7DD3FC",
+                  "dark": "#38BDF8",
+                  "alpha": 0.13
+                },
+                "drift_x_ratio": 0.08,
+                "drift_y_ratio": 0.03,
+                "drift_speed": 0.16,
+                "pulse_min": 0.72,
+                "pulse_max": 1.0,
+                "pulse_speed": 0.35,
+                "phase": 0.0
+              },
+              {
+                "x_ratio": 0.82,
+                "y_ratio": 0.14,
+                "radius_ratio": 0.72,
+                "color": {
+                  "light": "#FCD34D",
+                  "dark": "#F59E0B",
+                  "alpha": 0.08
+                },
+                "drift_x_ratio": 0.06,
+                "drift_y_ratio": 0.02,
+                "drift_speed": 0.12,
+                "pulse_min": 0.72,
+                "pulse_max": 1.0,
+                "pulse_speed": 0.35,
+                "phase": 2.1
+              },
+              {
+                "x_ratio": 0.55,
+                "y_ratio": 0.92,
+                "radius_ratio": 0.78,
+                "color": {
+                  "light": "#A5B4FC",
+                  "dark": "#6366F1",
+                  "alpha": 0.1
+                },
+                "drift_x_ratio": 0.07,
+                "drift_y_ratio": 0.02,
+                "drift_speed": 0.14,
+                "pulse_min": 0.72,
+                "pulse_max": 1.0,
+                "pulse_speed": 0.35,
+                "phase": 4.2
+              }
+            ]
+          },
+          {
+            "layer_type": "flyby",
+            "id": "winter_shooting_star",
+            "plane": "background",
+            "anchor": "full_screen",
+            "requires_animation": true,
+            "randomize_per_cycle": true,
+            "seed": 20261225,
+            "y_min_ratio": 0.05,
+            "y_max_ratio": 0.28,
+            "max_slope_ratio": -0.34,
+            "arc_amplitude_ratio": 0.04,
+            "allow_reverse": true,
+            "min_gap_seconds": 10.0,
+            "max_gap_seconds": 22.0,
+            "period_seconds": 20.0,
+            "duration_seconds": 1.65,
+            "initial_delay_seconds": 2.8,
+            "auto_orient": false,
+            "auto_flip_x": false,
+            "bank_amplitude_deg": 0.0,
+            "members": [
+              {
+                "lag_t": 0.0,
+                "offset_x_dp": 0.0,
+                "offset_y_dp": 0.0,
+                "scale": 1.0,
+                "flap_speed": 0.0,
+                "bob_dp": 0.0,
+                "bob_speed": 0.0,
+                "phase": 0.0
+              }
+            ],
+            "shape": {
+              "kind": "circle",
+              "width_dp": 3.2,
+              "height_dp": 3.2,
+              "corner_radius_dp": 2.0,
+              "star_points": 5,
+              "star_inner_ratio": 0.45,
+              "svg_viewbox_width": 24.0,
+              "svg_viewbox_height": 24.0
+            },
+            "color": {
+              "light": "#38BDF8",
+              "dark": "#FFFBEB",
+              "alpha": 0.9
+            },
+            "glow_radius_dp": 12.0,
+            "trail_count": 12,
+            "trail_color": {
+              "light": "#7DD3FC",
+              "dark": "#BAE6FD",
+              "alpha": 0.72
+            },
+            "trail_spacing": 0.011
+          },
+          {
             "layer_type": "particle_emitter",
             "id": "snowfall",
+            "plane": "foreground",
             "count": 34,
             "seed": 20261201,
             "requires_animation": true,
             "spawn_mode": "top",
-            "shape": { "kind": "circle", "width_dp": 4.0, "height_dp": 4.0 },
+            "shape": {
+              "kind": "circle",
+              "width_dp": 4.0,
+              "height_dp": 4.0,
+              "corner_radius_dp": 2.0,
+              "star_points": 5,
+              "star_inner_ratio": 0.45,
+              "svg_viewbox_width": 24.0,
+              "svg_viewbox_height": 24.0
+            },
             "radial_soft_edge": true,
-            "size_dp": { "min": 1.6, "max": 4.0 },
-            "alpha": { "min": 0.28, "max": 0.72 },
-            "fall_speed": { "min": 0.016, "max": 0.044 },
-            "sway_amplitude_dp": { "min": 5.0, "max": 14.0 },
-            "sway_speed": { "min": 0.35, "max": 0.90 },
+            "size_dp": {
+              "min": 1.6,
+              "max": 4.0
+            },
+            "alpha": {
+              "min": 0.28,
+              "max": 0.72
+            },
+            "fall_speed": {
+              "min": 0.016,
+              "max": 0.044
+            },
+            "sway_amplitude_dp": {
+              "min": 5.0,
+              "max": 14.0
+            },
+            "sway_speed": {
+              "min": 0.35,
+              "max": 0.9
+            },
+            "spin_deg_per_sec": {
+              "min": 0.0,
+              "max": 0.0
+            },
+            "twinkle_speed": {
+              "min": 0.0,
+              "max": 0.0
+            },
             "edge_fade_ratio": 0.08,
-            "palette": [{ "light": "#7CB9E8", "dark": "#FFFFFF" }]
+            "palette": [
+              {
+                "light": "#7CB9E8",
+                "dark": "#FFFFFF",
+                "alpha": 1.0
+              }
+            ]
           },
           {
             "layer_type": "vector_curve",
             "id": "top_garland",
+            "plane": "foreground",
             "anchor": "top_inset",
             "height_dp": 30.0,
             "requires_animation": false,
             "curves": [
               {
                 "points": [
-                  { "x_ratio": 0.0, "y_dp": 1.0 },
-                  { "x_ratio": 0.19, "y_dp": 1.0, "cx1_ratio": 0.095, "cy1_dp": 13.0 },
-                  { "x_ratio": 0.41, "y_dp": 1.0, "cx1_ratio": 0.30, "cy1_dp": 19.0 },
-                  { "x_ratio": 0.60, "y_dp": 1.0, "cx1_ratio": 0.505, "cy1_dp": 12.0 },
-                  { "x_ratio": 0.82, "y_dp": 1.0, "cx1_ratio": 0.71, "cy1_dp": 18.0 },
-                  { "x_ratio": 1.0, "y_dp": 1.0, "cx1_ratio": 0.91, "cy1_dp": 14.0 }
+                  {
+                    "x_ratio": 0.0,
+                    "x_dp": 0.0,
+                    "y_ratio": 0.0,
+                    "y_dp": 1.0
+                  },
+                  {
+                    "x_ratio": 0.19,
+                    "x_dp": 0.0,
+                    "y_ratio": 0.0,
+                    "y_dp": 1.0,
+                    "cx1_ratio": 0.095,
+                    "cy1_dp": 13.0
+                  },
+                  {
+                    "x_ratio": 0.41,
+                    "x_dp": 0.0,
+                    "y_ratio": 0.0,
+                    "y_dp": 1.0,
+                    "cx1_ratio": 0.3,
+                    "cy1_dp": 19.0
+                  },
+                  {
+                    "x_ratio": 0.6,
+                    "x_dp": 0.0,
+                    "y_ratio": 0.0,
+                    "y_dp": 1.0,
+                    "cx1_ratio": 0.505,
+                    "cy1_dp": 12.0
+                  },
+                  {
+                    "x_ratio": 0.82,
+                    "x_dp": 0.0,
+                    "y_ratio": 0.0,
+                    "y_dp": 1.0,
+                    "cx1_ratio": 0.71000004,
+                    "cy1_dp": 18.0
+                  },
+                  {
+                    "x_ratio": 1.0,
+                    "x_dp": 0.0,
+                    "y_ratio": 0.0,
+                    "y_dp": 1.0,
+                    "cx1_ratio": 0.90999997,
+                    "cy1_dp": 14.0
+                  }
                 ],
+                "closed": false,
                 "stroke": {
-                  "color": { "light": "#1C1B1F", "dark": "#FFFFFF", "alpha": 0.24 },
+                  "color": {
+                    "light": "#1C1B1F",
+                    "dark": "#FFFFFF",
+                    "alpha": 0.24
+                  },
                   "width_dp": 1.25
                 }
               }
             ],
             "attachments": [
               {
-                "curve_index": 0, "segment_index": 0, "t": 0.22, "stem_dp": 2.2,
-                "socket_color": { "light": "#2B303A", "dark": "#2B303A", "alpha": 0.88 },
-                "socket_width_dp": 2.8, "socket_height_dp": 2.0, "angle_deg": -44.0, "scale": 0.92,
-                "sway_motion": { "waveform": "sine", "min": -3.5, "max": 3.5, "speed": 1.15, "phase": 0.0 },
-                "shape": { "kind": "teardrop_bulb", "width_dp": 4.6, "height_dp": 6.8 },
-                "color": { "light": "#FFC857", "dark": "#FFC857" },
-                "highlight_alpha": 0.6, "glow_radius_dp": 10.5,
-                "twinkle_motion": { "waveform": "sine", "min": 0.52, "max": 1.0, "speed": 1.6, "phase": 0.0 }
+                "curve_index": 0,
+                "segment_index": 0,
+                "t": 0.22,
+                "auto_orient": false,
+                "stem_dp": 2.2,
+                "socket_color": {
+                  "light": "#2B303A",
+                  "dark": "#2B303A",
+                  "alpha": 0.88
+                },
+                "socket_width_dp": 2.8,
+                "socket_height_dp": 2.0,
+                "angle_deg": -44.0,
+                "sway_motion": {
+                  "waveform": "sine",
+                  "min": -3.5,
+                  "max": 3.5,
+                  "speed": 1.15,
+                  "phase": 0.0,
+                  "hold_ends_ratio": 0.0
+                },
+                "scale": 0.92,
+                "shape": {
+                  "kind": "teardrop_bulb",
+                  "width_dp": 4.6,
+                  "height_dp": 6.8,
+                  "corner_radius_dp": 2.0,
+                  "star_points": 5,
+                  "star_inner_ratio": 0.45,
+                  "svg_viewbox_width": 24.0,
+                  "svg_viewbox_height": 24.0
+                },
+                "color": {
+                  "light": "#FFC857",
+                  "dark": "#FFC857",
+                  "alpha": 1.0
+                },
+                "highlight_alpha": 0.6,
+                "glow_radius_dp": 10.5,
+                "twinkle_motion": {
+                  "waveform": "sine",
+                  "min": 0.52,
+                  "max": 1.0,
+                  "speed": 1.6,
+                  "phase": 0.0,
+                  "hold_ends_ratio": 0.0
+                }
               },
               {
-                "curve_index": 0, "segment_index": 0, "t": 0.54, "stem_dp": 3.6,
-                "socket_color": { "light": "#2B303A", "dark": "#2B303A", "alpha": 0.88 },
-                "socket_width_dp": 2.8, "socket_height_dp": 2.0, "angle_deg": 26.0, "scale": 1.12,
-                "sway_motion": { "waveform": "sine", "min": -3.5, "max": 3.5, "speed": 1.15, "phase": 1.27 },
-                "shape": { "kind": "teardrop_bulb", "width_dp": 4.6, "height_dp": 6.8 },
-                "color": { "light": "#FF6B6B", "dark": "#FF6B6B" },
-                "highlight_alpha": 0.6, "glow_radius_dp": 10.5,
-                "twinkle_motion": { "waveform": "sine", "min": 0.52, "max": 1.0, "speed": 2.05, "phase": 1.27 }
+                "curve_index": 0,
+                "segment_index": 0,
+                "t": 0.54,
+                "auto_orient": false,
+                "stem_dp": 3.6,
+                "socket_color": {
+                  "light": "#2B303A",
+                  "dark": "#2B303A",
+                  "alpha": 0.88
+                },
+                "socket_width_dp": 2.8,
+                "socket_height_dp": 2.0,
+                "angle_deg": 26.0,
+                "sway_motion": {
+                  "waveform": "sine",
+                  "min": -3.5,
+                  "max": 3.5,
+                  "speed": 1.15,
+                  "phase": 1.27,
+                  "hold_ends_ratio": 0.0
+                },
+                "scale": 1.12,
+                "shape": {
+                  "kind": "teardrop_bulb",
+                  "width_dp": 4.6,
+                  "height_dp": 6.8,
+                  "corner_radius_dp": 2.0,
+                  "star_points": 5,
+                  "star_inner_ratio": 0.45,
+                  "svg_viewbox_width": 24.0,
+                  "svg_viewbox_height": 24.0
+                },
+                "color": {
+                  "light": "#FF6B6B",
+                  "dark": "#FF6B6B",
+                  "alpha": 1.0
+                },
+                "highlight_alpha": 0.6,
+                "glow_radius_dp": 10.5,
+                "twinkle_motion": {
+                  "waveform": "sine",
+                  "min": 0.52,
+                  "max": 1.0,
+                  "speed": 2.05,
+                  "phase": 1.27,
+                  "hold_ends_ratio": 0.0
+                }
               },
               {
-                "curve_index": 0, "segment_index": 0, "t": 0.84, "stem_dp": 1.8,
-                "socket_color": { "light": "#2B303A", "dark": "#2B303A", "alpha": 0.88 },
-                "socket_width_dp": 2.8, "socket_height_dp": 2.0, "angle_deg": 52.0, "scale": 0.86,
-                "sway_motion": { "waveform": "sine", "min": -3.5, "max": 3.5, "speed": 1.15, "phase": 2.54 },
-                "shape": { "kind": "teardrop_bulb", "width_dp": 4.6, "height_dp": 6.8 },
-                "color": { "light": "#52D196", "dark": "#52D196" },
-                "highlight_alpha": 0.6, "glow_radius_dp": 10.5,
-                "twinkle_motion": { "waveform": "sine", "min": 0.52, "max": 1.0, "speed": 2.5, "phase": 2.54 }
+                "curve_index": 0,
+                "segment_index": 0,
+                "t": 0.84,
+                "auto_orient": false,
+                "stem_dp": 1.8,
+                "socket_color": {
+                  "light": "#2B303A",
+                  "dark": "#2B303A",
+                  "alpha": 0.88
+                },
+                "socket_width_dp": 2.8,
+                "socket_height_dp": 2.0,
+                "angle_deg": 52.0,
+                "sway_motion": {
+                  "waveform": "sine",
+                  "min": -3.5,
+                  "max": 3.5,
+                  "speed": 1.15,
+                  "phase": 2.54,
+                  "hold_ends_ratio": 0.0
+                },
+                "scale": 0.86,
+                "shape": {
+                  "kind": "teardrop_bulb",
+                  "width_dp": 4.6,
+                  "height_dp": 6.8,
+                  "corner_radius_dp": 2.0,
+                  "star_points": 5,
+                  "star_inner_ratio": 0.45,
+                  "svg_viewbox_width": 24.0,
+                  "svg_viewbox_height": 24.0
+                },
+                "color": {
+                  "light": "#52D196",
+                  "dark": "#52D196",
+                  "alpha": 1.0
+                },
+                "highlight_alpha": 0.6,
+                "glow_radius_dp": 10.5,
+                "twinkle_motion": {
+                  "waveform": "sine",
+                  "min": 0.52,
+                  "max": 1.0,
+                  "speed": 2.5,
+                  "phase": 2.54,
+                  "hold_ends_ratio": 0.0
+                }
               },
               {
-                "curve_index": 0, "segment_index": 1, "t": 0.18, "stem_dp": 3.2,
-                "socket_color": { "light": "#2B303A", "dark": "#2B303A", "alpha": 0.88 },
-                "socket_width_dp": 2.8, "socket_height_dp": 2.0, "angle_deg": -58.0, "scale": 1.04,
-                "sway_motion": { "waveform": "sine", "min": -3.5, "max": 3.5, "speed": 1.15, "phase": 3.81 },
-                "shape": { "kind": "teardrop_bulb", "width_dp": 4.6, "height_dp": 6.8 },
-                "color": { "light": "#FF9F68", "dark": "#FF9F68" },
-                "highlight_alpha": 0.6, "glow_radius_dp": 10.5,
-                "twinkle_motion": { "waveform": "sine", "min": 0.52, "max": 1.0, "speed": 2.95, "phase": 3.81 }
+                "curve_index": 0,
+                "segment_index": 1,
+                "t": 0.18,
+                "auto_orient": false,
+                "stem_dp": 3.2,
+                "socket_color": {
+                  "light": "#2B303A",
+                  "dark": "#2B303A",
+                  "alpha": 0.88
+                },
+                "socket_width_dp": 2.8,
+                "socket_height_dp": 2.0,
+                "angle_deg": -58.0,
+                "sway_motion": {
+                  "waveform": "sine",
+                  "min": -3.5,
+                  "max": 3.5,
+                  "speed": 1.15,
+                  "phase": 3.81,
+                  "hold_ends_ratio": 0.0
+                },
+                "scale": 1.04,
+                "shape": {
+                  "kind": "teardrop_bulb",
+                  "width_dp": 4.6,
+                  "height_dp": 6.8,
+                  "corner_radius_dp": 2.0,
+                  "star_points": 5,
+                  "star_inner_ratio": 0.45,
+                  "svg_viewbox_width": 24.0,
+                  "svg_viewbox_height": 24.0
+                },
+                "color": {
+                  "light": "#FF9F68",
+                  "dark": "#FF9F68",
+                  "alpha": 1.0
+                },
+                "highlight_alpha": 0.6,
+                "glow_radius_dp": 10.5,
+                "twinkle_motion": {
+                  "waveform": "sine",
+                  "min": 0.52,
+                  "max": 1.0,
+                  "speed": 2.9499998,
+                  "phase": 3.81,
+                  "hold_ends_ratio": 0.0
+                }
               },
               {
-                "curve_index": 0, "segment_index": 1, "t": 0.47, "stem_dp": 2.0,
-                "socket_color": { "light": "#2B303A", "dark": "#2B303A", "alpha": 0.88 },
-                "socket_width_dp": 2.8, "socket_height_dp": 2.0, "angle_deg": -16.0, "scale": 0.88,
-                "sway_motion": { "waveform": "sine", "min": -3.5, "max": 3.5, "speed": 1.15, "phase": 5.08 },
-                "shape": { "kind": "teardrop_bulb", "width_dp": 4.6, "height_dp": 6.8 },
-                "color": { "light": "#FFC857", "dark": "#FFC857" },
-                "highlight_alpha": 0.6, "glow_radius_dp": 10.5,
-                "twinkle_motion": { "waveform": "sine", "min": 0.52, "max": 1.0, "speed": 1.6, "phase": 5.08 }
+                "curve_index": 0,
+                "segment_index": 1,
+                "t": 0.47,
+                "auto_orient": false,
+                "stem_dp": 2.0,
+                "socket_color": {
+                  "light": "#2B303A",
+                  "dark": "#2B303A",
+                  "alpha": 0.88
+                },
+                "socket_width_dp": 2.8,
+                "socket_height_dp": 2.0,
+                "angle_deg": -16.0,
+                "sway_motion": {
+                  "waveform": "sine",
+                  "min": -3.5,
+                  "max": 3.5,
+                  "speed": 1.15,
+                  "phase": 5.08,
+                  "hold_ends_ratio": 0.0
+                },
+                "scale": 0.88,
+                "shape": {
+                  "kind": "teardrop_bulb",
+                  "width_dp": 4.6,
+                  "height_dp": 6.8,
+                  "corner_radius_dp": 2.0,
+                  "star_points": 5,
+                  "star_inner_ratio": 0.45,
+                  "svg_viewbox_width": 24.0,
+                  "svg_viewbox_height": 24.0
+                },
+                "color": {
+                  "light": "#FFC857",
+                  "dark": "#FFC857",
+                  "alpha": 1.0
+                },
+                "highlight_alpha": 0.6,
+                "glow_radius_dp": 10.5,
+                "twinkle_motion": {
+                  "waveform": "sine",
+                  "min": 0.52,
+                  "max": 1.0,
+                  "speed": 1.6,
+                  "phase": 5.08,
+                  "hold_ends_ratio": 0.0
+                }
               },
               {
-                "curve_index": 0, "segment_index": 1, "t": 0.76, "stem_dp": 3.8,
-                "socket_color": { "light": "#2B303A", "dark": "#2B303A", "alpha": 0.88 },
-                "socket_width_dp": 2.8, "socket_height_dp": 2.0, "angle_deg": 38.0, "scale": 1.15,
-                "sway_motion": { "waveform": "sine", "min": -3.5, "max": 3.5, "speed": 1.15, "phase": 6.35 },
-                "shape": { "kind": "teardrop_bulb", "width_dp": 4.6, "height_dp": 6.8 },
-                "color": { "light": "#FF6B6B", "dark": "#FF6B6B" },
-                "highlight_alpha": 0.6, "glow_radius_dp": 10.5,
-                "twinkle_motion": { "waveform": "sine", "min": 0.52, "max": 1.0, "speed": 2.05, "phase": 6.35 }
+                "curve_index": 0,
+                "segment_index": 1,
+                "t": 0.76,
+                "auto_orient": false,
+                "stem_dp": 3.8,
+                "socket_color": {
+                  "light": "#2B303A",
+                  "dark": "#2B303A",
+                  "alpha": 0.88
+                },
+                "socket_width_dp": 2.8,
+                "socket_height_dp": 2.0,
+                "angle_deg": 38.0,
+                "sway_motion": {
+                  "waveform": "sine",
+                  "min": -3.5,
+                  "max": 3.5,
+                  "speed": 1.15,
+                  "phase": 6.35,
+                  "hold_ends_ratio": 0.0
+                },
+                "scale": 1.15,
+                "shape": {
+                  "kind": "teardrop_bulb",
+                  "width_dp": 4.6,
+                  "height_dp": 6.8,
+                  "corner_radius_dp": 2.0,
+                  "star_points": 5,
+                  "star_inner_ratio": 0.45,
+                  "svg_viewbox_width": 24.0,
+                  "svg_viewbox_height": 24.0
+                },
+                "color": {
+                  "light": "#FF6B6B",
+                  "dark": "#FF6B6B",
+                  "alpha": 1.0
+                },
+                "highlight_alpha": 0.6,
+                "glow_radius_dp": 10.5,
+                "twinkle_motion": {
+                  "waveform": "sine",
+                  "min": 0.52,
+                  "max": 1.0,
+                  "speed": 2.05,
+                  "phase": 6.35,
+                  "hold_ends_ratio": 0.0
+                }
               },
               {
-                "curve_index": 0, "segment_index": 2, "t": 0.20, "stem_dp": 2.4,
-                "socket_color": { "light": "#2B303A", "dark": "#2B303A", "alpha": 0.88 },
-                "socket_width_dp": 2.8, "socket_height_dp": 2.0, "angle_deg": 46.0, "scale": 0.94,
-                "sway_motion": { "waveform": "sine", "min": -3.5, "max": 3.5, "speed": 1.15, "phase": 7.62 },
-                "shape": { "kind": "teardrop_bulb", "width_dp": 4.6, "height_dp": 6.8 },
-                "color": { "light": "#64B5F6", "dark": "#64B5F6" },
-                "highlight_alpha": 0.6, "glow_radius_dp": 10.5,
-                "twinkle_motion": { "waveform": "sine", "min": 0.52, "max": 1.0, "speed": 2.5, "phase": 7.62 }
+                "curve_index": 0,
+                "segment_index": 2,
+                "t": 0.2,
+                "auto_orient": false,
+                "stem_dp": 2.4,
+                "socket_color": {
+                  "light": "#2B303A",
+                  "dark": "#2B303A",
+                  "alpha": 0.88
+                },
+                "socket_width_dp": 2.8,
+                "socket_height_dp": 2.0,
+                "angle_deg": 46.0,
+                "sway_motion": {
+                  "waveform": "sine",
+                  "min": -3.5,
+                  "max": 3.5,
+                  "speed": 1.15,
+                  "phase": 7.62,
+                  "hold_ends_ratio": 0.0
+                },
+                "scale": 0.94,
+                "shape": {
+                  "kind": "teardrop_bulb",
+                  "width_dp": 4.6,
+                  "height_dp": 6.8,
+                  "corner_radius_dp": 2.0,
+                  "star_points": 5,
+                  "star_inner_ratio": 0.45,
+                  "svg_viewbox_width": 24.0,
+                  "svg_viewbox_height": 24.0
+                },
+                "color": {
+                  "light": "#64B5F6",
+                  "dark": "#64B5F6",
+                  "alpha": 1.0
+                },
+                "highlight_alpha": 0.6,
+                "glow_radius_dp": 10.5,
+                "twinkle_motion": {
+                  "waveform": "sine",
+                  "min": 0.52,
+                  "max": 1.0,
+                  "speed": 2.5,
+                  "phase": 7.62,
+                  "hold_ends_ratio": 0.0
+                }
               },
               {
-                "curve_index": 0, "segment_index": 2, "t": 0.55, "stem_dp": 3.5,
-                "socket_color": { "light": "#2B303A", "dark": "#2B303A", "alpha": 0.88 },
-                "socket_width_dp": 2.8, "socket_height_dp": 2.0, "angle_deg": -32.0, "scale": 1.08,
-                "sway_motion": { "waveform": "sine", "min": -3.5, "max": 3.5, "speed": 1.15, "phase": 8.89 },
-                "shape": { "kind": "teardrop_bulb", "width_dp": 4.6, "height_dp": 6.8 },
-                "color": { "light": "#FF9F68", "dark": "#FF9F68" },
-                "highlight_alpha": 0.6, "glow_radius_dp": 10.5,
-                "twinkle_motion": { "waveform": "sine", "min": 0.52, "max": 1.0, "speed": 2.95, "phase": 8.89 }
+                "curve_index": 0,
+                "segment_index": 2,
+                "t": 0.55,
+                "auto_orient": false,
+                "stem_dp": 3.5,
+                "socket_color": {
+                  "light": "#2B303A",
+                  "dark": "#2B303A",
+                  "alpha": 0.88
+                },
+                "socket_width_dp": 2.8,
+                "socket_height_dp": 2.0,
+                "angle_deg": -32.0,
+                "sway_motion": {
+                  "waveform": "sine",
+                  "min": -3.5,
+                  "max": 3.5,
+                  "speed": 1.15,
+                  "phase": 8.889999,
+                  "hold_ends_ratio": 0.0
+                },
+                "scale": 1.08,
+                "shape": {
+                  "kind": "teardrop_bulb",
+                  "width_dp": 4.6,
+                  "height_dp": 6.8,
+                  "corner_radius_dp": 2.0,
+                  "star_points": 5,
+                  "star_inner_ratio": 0.45,
+                  "svg_viewbox_width": 24.0,
+                  "svg_viewbox_height": 24.0
+                },
+                "color": {
+                  "light": "#FF9F68",
+                  "dark": "#FF9F68",
+                  "alpha": 1.0
+                },
+                "highlight_alpha": 0.6,
+                "glow_radius_dp": 10.5,
+                "twinkle_motion": {
+                  "waveform": "sine",
+                  "min": 0.52,
+                  "max": 1.0,
+                  "speed": 2.9499998,
+                  "phase": 8.889999,
+                  "hold_ends_ratio": 0.0
+                }
               },
               {
-                "curve_index": 0, "segment_index": 2, "t": 0.85, "stem_dp": 1.9,
-                "socket_color": { "light": "#2B303A", "dark": "#2B303A", "alpha": 0.88 },
-                "socket_width_dp": 2.8, "socket_height_dp": 2.0, "angle_deg": 60.0, "scale": 0.84,
-                "sway_motion": { "waveform": "sine", "min": -3.5, "max": 3.5, "speed": 1.15, "phase": 10.16 },
-                "shape": { "kind": "teardrop_bulb", "width_dp": 4.6, "height_dp": 6.8 },
-                "color": { "light": "#FFC857", "dark": "#FFC857" },
-                "highlight_alpha": 0.6, "glow_radius_dp": 10.5,
-                "twinkle_motion": { "waveform": "sine", "min": 0.52, "max": 1.0, "speed": 1.6, "phase": 10.16 }
+                "curve_index": 0,
+                "segment_index": 2,
+                "t": 0.85,
+                "auto_orient": false,
+                "stem_dp": 1.9,
+                "socket_color": {
+                  "light": "#2B303A",
+                  "dark": "#2B303A",
+                  "alpha": 0.88
+                },
+                "socket_width_dp": 2.8,
+                "socket_height_dp": 2.0,
+                "angle_deg": 60.0,
+                "sway_motion": {
+                  "waveform": "sine",
+                  "min": -3.5,
+                  "max": 3.5,
+                  "speed": 1.15,
+                  "phase": 10.16,
+                  "hold_ends_ratio": 0.0
+                },
+                "scale": 0.84,
+                "shape": {
+                  "kind": "teardrop_bulb",
+                  "width_dp": 4.6,
+                  "height_dp": 6.8,
+                  "corner_radius_dp": 2.0,
+                  "star_points": 5,
+                  "star_inner_ratio": 0.45,
+                  "svg_viewbox_width": 24.0,
+                  "svg_viewbox_height": 24.0
+                },
+                "color": {
+                  "light": "#FFC857",
+                  "dark": "#FFC857",
+                  "alpha": 1.0
+                },
+                "highlight_alpha": 0.6,
+                "glow_radius_dp": 10.5,
+                "twinkle_motion": {
+                  "waveform": "sine",
+                  "min": 0.52,
+                  "max": 1.0,
+                  "speed": 1.6,
+                  "phase": 10.16,
+                  "hold_ends_ratio": 0.0
+                }
               },
               {
-                "curve_index": 0, "segment_index": 3, "t": 0.17, "stem_dp": 2.8,
-                "socket_color": { "light": "#2B303A", "dark": "#2B303A", "alpha": 0.88 },
-                "socket_width_dp": 2.8, "socket_height_dp": 2.0, "angle_deg": -52.0, "scale": 1.10,
-                "sway_motion": { "waveform": "sine", "min": -3.5, "max": 3.5, "speed": 1.15, "phase": 11.43 },
-                "shape": { "kind": "teardrop_bulb", "width_dp": 4.6, "height_dp": 6.8 },
-                "color": { "light": "#52D196", "dark": "#52D196" },
-                "highlight_alpha": 0.6, "glow_radius_dp": 10.5,
-                "twinkle_motion": { "waveform": "sine", "min": 0.52, "max": 1.0, "speed": 2.05, "phase": 11.43 }
+                "curve_index": 0,
+                "segment_index": 3,
+                "t": 0.17,
+                "auto_orient": false,
+                "stem_dp": 2.8,
+                "socket_color": {
+                  "light": "#2B303A",
+                  "dark": "#2B303A",
+                  "alpha": 0.88
+                },
+                "socket_width_dp": 2.8,
+                "socket_height_dp": 2.0,
+                "angle_deg": -52.0,
+                "sway_motion": {
+                  "waveform": "sine",
+                  "min": -3.5,
+                  "max": 3.5,
+                  "speed": 1.15,
+                  "phase": 11.43,
+                  "hold_ends_ratio": 0.0
+                },
+                "scale": 1.1,
+                "shape": {
+                  "kind": "teardrop_bulb",
+                  "width_dp": 4.6,
+                  "height_dp": 6.8,
+                  "corner_radius_dp": 2.0,
+                  "star_points": 5,
+                  "star_inner_ratio": 0.45,
+                  "svg_viewbox_width": 24.0,
+                  "svg_viewbox_height": 24.0
+                },
+                "color": {
+                  "light": "#52D196",
+                  "dark": "#52D196",
+                  "alpha": 1.0
+                },
+                "highlight_alpha": 0.6,
+                "glow_radius_dp": 10.5,
+                "twinkle_motion": {
+                  "waveform": "sine",
+                  "min": 0.52,
+                  "max": 1.0,
+                  "speed": 2.05,
+                  "phase": 11.43,
+                  "hold_ends_ratio": 0.0
+                }
               },
               {
-                "curve_index": 0, "segment_index": 3, "t": 0.49, "stem_dp": 1.7,
-                "socket_color": { "light": "#2B303A", "dark": "#2B303A", "alpha": 0.88 },
-                "socket_width_dp": 2.8, "socket_height_dp": 2.0, "angle_deg": 22.0, "scale": 0.86,
-                "sway_motion": { "waveform": "sine", "min": -3.5, "max": 3.5, "speed": 1.15, "phase": 12.7 },
-                "shape": { "kind": "teardrop_bulb", "width_dp": 4.6, "height_dp": 6.8 },
-                "color": { "light": "#64B5F6", "dark": "#64B5F6" },
-                "highlight_alpha": 0.6, "glow_radius_dp": 10.5,
-                "twinkle_motion": { "waveform": "sine", "min": 0.52, "max": 1.0, "speed": 2.5, "phase": 12.7 }
+                "curve_index": 0,
+                "segment_index": 3,
+                "t": 0.49,
+                "auto_orient": false,
+                "stem_dp": 1.7,
+                "socket_color": {
+                  "light": "#2B303A",
+                  "dark": "#2B303A",
+                  "alpha": 0.88
+                },
+                "socket_width_dp": 2.8,
+                "socket_height_dp": 2.0,
+                "angle_deg": 22.0,
+                "sway_motion": {
+                  "waveform": "sine",
+                  "min": -3.5,
+                  "max": 3.5,
+                  "speed": 1.15,
+                  "phase": 12.7,
+                  "hold_ends_ratio": 0.0
+                },
+                "scale": 0.86,
+                "shape": {
+                  "kind": "teardrop_bulb",
+                  "width_dp": 4.6,
+                  "height_dp": 6.8,
+                  "corner_radius_dp": 2.0,
+                  "star_points": 5,
+                  "star_inner_ratio": 0.45,
+                  "svg_viewbox_width": 24.0,
+                  "svg_viewbox_height": 24.0
+                },
+                "color": {
+                  "light": "#64B5F6",
+                  "dark": "#64B5F6",
+                  "alpha": 1.0
+                },
+                "highlight_alpha": 0.6,
+                "glow_radius_dp": 10.5,
+                "twinkle_motion": {
+                  "waveform": "sine",
+                  "min": 0.52,
+                  "max": 1.0,
+                  "speed": 2.5,
+                  "phase": 12.7,
+                  "hold_ends_ratio": 0.0
+                }
               },
               {
-                "curve_index": 0, "segment_index": 3, "t": 0.80, "stem_dp": 3.6,
-                "socket_color": { "light": "#2B303A", "dark": "#2B303A", "alpha": 0.88 },
-                "socket_width_dp": 2.8, "socket_height_dp": 2.0, "angle_deg": -38.0, "scale": 1.02,
-                "sway_motion": { "waveform": "sine", "min": -3.5, "max": 3.5, "speed": 1.15, "phase": 13.97 },
-                "shape": { "kind": "teardrop_bulb", "width_dp": 4.6, "height_dp": 6.8 },
-                "color": { "light": "#FF9F68", "dark": "#FF9F68" },
-                "highlight_alpha": 0.6, "glow_radius_dp": 10.5,
-                "twinkle_motion": { "waveform": "sine", "min": 0.52, "max": 1.0, "speed": 2.95, "phase": 13.97 }
+                "curve_index": 0,
+                "segment_index": 3,
+                "t": 0.8,
+                "auto_orient": false,
+                "stem_dp": 3.6,
+                "socket_color": {
+                  "light": "#2B303A",
+                  "dark": "#2B303A",
+                  "alpha": 0.88
+                },
+                "socket_width_dp": 2.8,
+                "socket_height_dp": 2.0,
+                "angle_deg": -38.0,
+                "sway_motion": {
+                  "waveform": "sine",
+                  "min": -3.5,
+                  "max": 3.5,
+                  "speed": 1.15,
+                  "phase": 13.969999,
+                  "hold_ends_ratio": 0.0
+                },
+                "scale": 1.02,
+                "shape": {
+                  "kind": "teardrop_bulb",
+                  "width_dp": 4.6,
+                  "height_dp": 6.8,
+                  "corner_radius_dp": 2.0,
+                  "star_points": 5,
+                  "star_inner_ratio": 0.45,
+                  "svg_viewbox_width": 24.0,
+                  "svg_viewbox_height": 24.0
+                },
+                "color": {
+                  "light": "#FF9F68",
+                  "dark": "#FF9F68",
+                  "alpha": 1.0
+                },
+                "highlight_alpha": 0.6,
+                "glow_radius_dp": 10.5,
+                "twinkle_motion": {
+                  "waveform": "sine",
+                  "min": 0.52,
+                  "max": 1.0,
+                  "speed": 2.9499998,
+                  "phase": 13.969999,
+                  "hold_ends_ratio": 0.0
+                }
               },
               {
-                "curve_index": 0, "segment_index": 4, "t": 0.20, "stem_dp": 2.1,
-                "socket_color": { "light": "#2B303A", "dark": "#2B303A", "alpha": 0.88 },
-                "socket_width_dp": 2.8, "socket_height_dp": 2.0, "angle_deg": 54.0, "scale": 0.90,
-                "sway_motion": { "waveform": "sine", "min": -3.5, "max": 3.5, "speed": 1.15, "phase": 15.24 },
-                "shape": { "kind": "teardrop_bulb", "width_dp": 4.6, "height_dp": 6.8 },
-                "color": { "light": "#FF6B6B", "dark": "#FF6B6B" },
-                "highlight_alpha": 0.6, "glow_radius_dp": 10.5,
-                "twinkle_motion": { "waveform": "sine", "min": 0.52, "max": 1.0, "speed": 1.6, "phase": 15.24 }
+                "curve_index": 0,
+                "segment_index": 4,
+                "t": 0.2,
+                "auto_orient": false,
+                "stem_dp": 2.1,
+                "socket_color": {
+                  "light": "#2B303A",
+                  "dark": "#2B303A",
+                  "alpha": 0.88
+                },
+                "socket_width_dp": 2.8,
+                "socket_height_dp": 2.0,
+                "angle_deg": 54.0,
+                "sway_motion": {
+                  "waveform": "sine",
+                  "min": -3.5,
+                  "max": 3.5,
+                  "speed": 1.15,
+                  "phase": 15.24,
+                  "hold_ends_ratio": 0.0
+                },
+                "scale": 0.9,
+                "shape": {
+                  "kind": "teardrop_bulb",
+                  "width_dp": 4.6,
+                  "height_dp": 6.8,
+                  "corner_radius_dp": 2.0,
+                  "star_points": 5,
+                  "star_inner_ratio": 0.45,
+                  "svg_viewbox_width": 24.0,
+                  "svg_viewbox_height": 24.0
+                },
+                "color": {
+                  "light": "#FF6B6B",
+                  "dark": "#FF6B6B",
+                  "alpha": 1.0
+                },
+                "highlight_alpha": 0.6,
+                "glow_radius_dp": 10.5,
+                "twinkle_motion": {
+                  "waveform": "sine",
+                  "min": 0.52,
+                  "max": 1.0,
+                  "speed": 1.6,
+                  "phase": 15.24,
+                  "hold_ends_ratio": 0.0
+                }
               },
               {
-                "curve_index": 0, "segment_index": 4, "t": 0.52, "stem_dp": 3.4,
-                "socket_color": { "light": "#2B303A", "dark": "#2B303A", "alpha": 0.88 },
-                "socket_width_dp": 2.8, "socket_height_dp": 2.0, "angle_deg": -24.0, "scale": 1.14,
-                "sway_motion": { "waveform": "sine", "min": -3.5, "max": 3.5, "speed": 1.15, "phase": 16.51 },
-                "shape": { "kind": "teardrop_bulb", "width_dp": 4.6, "height_dp": 6.8 },
-                "color": { "light": "#52D196", "dark": "#52D196" },
-                "highlight_alpha": 0.6, "glow_radius_dp": 10.5,
-                "twinkle_motion": { "waveform": "sine", "min": 0.52, "max": 1.0, "speed": 2.05, "phase": 16.51 }
+                "curve_index": 0,
+                "segment_index": 4,
+                "t": 0.52,
+                "auto_orient": false,
+                "stem_dp": 3.4,
+                "socket_color": {
+                  "light": "#2B303A",
+                  "dark": "#2B303A",
+                  "alpha": 0.88
+                },
+                "socket_width_dp": 2.8,
+                "socket_height_dp": 2.0,
+                "angle_deg": -24.0,
+                "sway_motion": {
+                  "waveform": "sine",
+                  "min": -3.5,
+                  "max": 3.5,
+                  "speed": 1.15,
+                  "phase": 16.51,
+                  "hold_ends_ratio": 0.0
+                },
+                "scale": 1.14,
+                "shape": {
+                  "kind": "teardrop_bulb",
+                  "width_dp": 4.6,
+                  "height_dp": 6.8,
+                  "corner_radius_dp": 2.0,
+                  "star_points": 5,
+                  "star_inner_ratio": 0.45,
+                  "svg_viewbox_width": 24.0,
+                  "svg_viewbox_height": 24.0
+                },
+                "color": {
+                  "light": "#52D196",
+                  "dark": "#52D196",
+                  "alpha": 1.0
+                },
+                "highlight_alpha": 0.6,
+                "glow_radius_dp": 10.5,
+                "twinkle_motion": {
+                  "waveform": "sine",
+                  "min": 0.52,
+                  "max": 1.0,
+                  "speed": 2.05,
+                  "phase": 16.51,
+                  "hold_ends_ratio": 0.0
+                }
               },
               {
-                "curve_index": 0, "segment_index": 4, "t": 0.82, "stem_dp": 2.0,
-                "socket_color": { "light": "#2B303A", "dark": "#2B303A", "alpha": 0.88 },
-                "socket_width_dp": 2.8, "socket_height_dp": 2.0, "angle_deg": 44.0, "scale": 0.92,
-                "sway_motion": { "waveform": "sine", "min": -3.5, "max": 3.5, "speed": 1.15, "phase": 17.78 },
-                "shape": { "kind": "teardrop_bulb", "width_dp": 4.6, "height_dp": 6.8 },
-                "color": { "light": "#64B5F6", "dark": "#64B5F6" },
-                "highlight_alpha": 0.6, "glow_radius_dp": 10.5,
-                "twinkle_motion": { "waveform": "sine", "min": 0.52, "max": 1.0, "speed": 2.5, "phase": 17.78 }
+                "curve_index": 0,
+                "segment_index": 4,
+                "t": 0.82,
+                "auto_orient": false,
+                "stem_dp": 2.0,
+                "socket_color": {
+                  "light": "#2B303A",
+                  "dark": "#2B303A",
+                  "alpha": 0.88
+                },
+                "socket_width_dp": 2.8,
+                "socket_height_dp": 2.0,
+                "angle_deg": 44.0,
+                "sway_motion": {
+                  "waveform": "sine",
+                  "min": -3.5,
+                  "max": 3.5,
+                  "speed": 1.15,
+                  "phase": 17.779999,
+                  "hold_ends_ratio": 0.0
+                },
+                "scale": 0.92,
+                "shape": {
+                  "kind": "teardrop_bulb",
+                  "width_dp": 4.6,
+                  "height_dp": 6.8,
+                  "corner_radius_dp": 2.0,
+                  "star_points": 5,
+                  "star_inner_ratio": 0.45,
+                  "svg_viewbox_width": 24.0,
+                  "svg_viewbox_height": 24.0
+                },
+                "color": {
+                  "light": "#64B5F6",
+                  "dark": "#64B5F6",
+                  "alpha": 1.0
+                },
+                "highlight_alpha": 0.6,
+                "glow_radius_dp": 10.5,
+                "twinkle_motion": {
+                  "waveform": "sine",
+                  "min": 0.52,
+                  "max": 1.0,
+                  "speed": 2.5,
+                  "phase": 17.779999,
+                  "hold_ends_ratio": 0.0
+                }
               }
-            ]
+            ],
+            "actors": []
           }
         ]
       },
       "accessories": {
         "headwear": {
           "id": "santa_hat",
-          "offset_x_ratio": -0.06,
-          "offset_y_ratio": 0.08,
+          "offset_x_ratio": 0.0,
+          "offset_y_ratio": 0.0,
           "width_ratio": 1.0,
           "height_ratio": 1.0,
-          "angle_deg": -8.0,
+          "angle_deg": 0.0,
           "parts": [
             {
               "shape": {
                 "kind": "svg_path",
                 "width_dp": 24.0,
                 "height_dp": 24.0,
-                "svg_path": "M 4.5,10.5 C 7,6.5 10.5,4 14,4 C 17.5,4 20.2,11 21,18 L 8,18 C 8.5,14 9.5,12 10.5,10.5 C 8.5,10 6.5,10.5 4.5,10.5 Z",
+                "corner_radius_dp": 2.0,
+                "star_points": 5,
+                "star_inner_ratio": 0.45,
+                "svg_path": "M 3.6,12.8 C 6.2,7.2 9.4,4.2 13.0,4.2 C 16.6,4.2 18.6,12.0 19.2,20.8 L 5.2,20.8 C 6.2,16.4 7.6,13.6 8.8,12.4 C 6.8,11.8 5.0,12.2 3.6,12.8 Z",
                 "svg_viewbox_width": 24.0,
                 "svg_viewbox_height": 24.0
               },
-              "color": { "light": "#DC2626", "dark": "#EF4444" }
+              "color": {
+                "light": "#DC2626",
+                "dark": "#EF4444",
+                "alpha": 1.0
+              }
             },
             {
               "shape": {
                 "kind": "svg_path",
                 "width_dp": 24.0,
                 "height_dp": 24.0,
-                "svg_path": "M 8.5,17 H 20.5 A 2.25,2.25 0 0 1 20.5,21.5 H 8.5 A 2.25,2.25 0 0 1 8.5,17 Z",
+                "corner_radius_dp": 2.0,
+                "star_points": 5,
+                "star_inner_ratio": 0.45,
+                "svg_path": "M 5.6,19.6 H 18.4 A 2.1,2.1 0 0 1 18.4,23.8 H 5.6 A 2.1,2.1 0 0 1 5.6,19.6 Z",
                 "svg_viewbox_width": 24.0,
                 "svg_viewbox_height": 24.0
               },
-              "color": { "light": "#E2E8F0", "dark": "#FFFFFF" }
+              "color": {
+                "light": "#F1F5F9",
+                "dark": "#FFFFFF",
+                "alpha": 1.0
+              }
             },
             {
               "shape": {
                 "kind": "svg_path",
                 "width_dp": 24.0,
                 "height_dp": 24.0,
-                "svg_path": "M 1.9,11 A 2.6,2.6 0 1 0 7.1,11 A 2.6,2.6 0 1 0 1.9,11 Z",
+                "corner_radius_dp": 2.0,
+                "star_points": 5,
+                "star_inner_ratio": 0.45,
+                "svg_path": "M 1.0,13.2 A 2.4,2.4 0 1 0 5.8,13.2 A 2.4,2.4 0 1 0 1.0,13.2 Z",
                 "svg_viewbox_width": 24.0,
                 "svg_viewbox_height": 24.0
               },
-              "color": { "light": "#E2E8F0", "dark": "#FFFFFF" }
+              "color": {
+                "light": "#F1F5F9",
+                "dark": "#FFFFFF",
+                "alpha": 1.0
+              }
             }
           ]
         }
@@ -258,6 +1067,7 @@
       "id": "halloween",
       "title": "Хэллоуинское оформление",
       "priority": 10,
+      "revision": 7,
       "recurring_window": {
         "start_month": 10,
         "start_day": 25,
@@ -267,60 +1077,576 @@
       "scene": {
         "layers": [
           {
+            "layer_type": "ambient_glow",
+            "id": "halloween_twilight_glow",
+            "plane": "background",
+            "requires_animation": false,
+            "orbs": [
+              {
+                "x_ratio": 0.78,
+                "y_ratio": 0.08,
+                "radius_ratio": 0.88,
+                "color": {
+                  "light": "#C4B5FD",
+                  "dark": "#7C3AED",
+                  "alpha": 0.16
+                },
+                "drift_x_ratio": 0.07,
+                "drift_y_ratio": 0.03,
+                "drift_speed": 0.15,
+                "pulse_min": 0.72,
+                "pulse_max": 1.0,
+                "pulse_speed": 0.35,
+                "phase": 0.4
+              },
+              {
+                "x_ratio": 0.16,
+                "y_ratio": 0.88,
+                "radius_ratio": 0.76,
+                "color": {
+                  "light": "#FDBA74",
+                  "dark": "#EA580C",
+                  "alpha": 0.11
+                },
+                "drift_x_ratio": 0.06,
+                "drift_y_ratio": 0.02,
+                "drift_speed": 0.18,
+                "pulse_min": 0.72,
+                "pulse_max": 1.0,
+                "pulse_speed": 0.35,
+                "phase": 2.6
+              }
+            ]
+          },
+          {
+            "layer_type": "flyby",
+            "id": "halloween_bat_flock_bg",
+            "plane": "background",
+            "anchor": "full_screen",
+            "requires_animation": true,
+            "randomize_per_cycle": true,
+            "seed": 20261031,
+            "y_min_ratio": 0.14,
+            "y_max_ratio": 0.74,
+            "max_slope_ratio": 0.18,
+            "arc_amplitude_ratio": 0.08,
+            "allow_reverse": true,
+            "min_gap_seconds": 7.0,
+            "max_gap_seconds": 15.0,
+            "period_seconds": 20.0,
+            "duration_seconds": 6.2,
+            "initial_delay_seconds": 1.2,
+            "auto_orient": false,
+            "auto_flip_x": true,
+            "bank_amplitude_deg": 2.5,
+            "members": [
+              {
+                "lag_t": 0.0,
+                "offset_x_dp": 0.0,
+                "offset_y_dp": 0.0,
+                "scale": 1.15,
+                "flap_speed": 10.5,
+                "bob_dp": 2.8,
+                "bob_speed": 4.2,
+                "phase": 0.0
+              },
+              {
+                "lag_t": 0.056,
+                "offset_x_dp": 0.0,
+                "offset_y_dp": -20.0,
+                "scale": 0.94,
+                "flap_speed": 12.0,
+                "bob_dp": 2.4,
+                "bob_speed": 4.7,
+                "phase": 1.2
+              },
+              {
+                "lag_t": 0.064,
+                "offset_x_dp": 0.0,
+                "offset_y_dp": 21.0,
+                "scale": 0.88,
+                "flap_speed": 9.8,
+                "bob_dp": 2.6,
+                "bob_speed": 3.9,
+                "phase": 2.4
+              },
+              {
+                "lag_t": 0.118,
+                "offset_x_dp": 0.0,
+                "offset_y_dp": -36.0,
+                "scale": 0.78,
+                "flap_speed": 12.8,
+                "bob_dp": 2.0,
+                "bob_speed": 5.0,
+                "phase": 3.1
+              },
+              {
+                "lag_t": 0.126,
+                "offset_x_dp": 0.0,
+                "offset_y_dp": 38.0,
+                "scale": 0.74,
+                "flap_speed": 11.2,
+                "bob_dp": 2.0,
+                "bob_speed": 4.4,
+                "phase": 4.0
+              }
+            ],
+            "shape": {
+              "kind": "svg_path",
+              "width_dp": 30.0,
+              "height_dp": 30.0,
+              "corner_radius_dp": 2.0,
+              "star_points": 5,
+              "star_inner_ratio": 0.45,
+              "svg_path": "M 12,11.0 L 10.7,8.1 L 9.8,10.1 C 7.8,8.6 4.4,7.8 1.0,9.2 C 2.7,10.6 3.5,12.4 3.2,14.6 C 5.0,13.2 6.8,13.3 8.0,14.8 C 9.1,13.5 10.5,13.5 11.4,15.2 L 12.0,16.5 L 12.6,15.2 C 13.5,13.5 14.9,13.5 16.0,14.8 C 17.2,13.3 19.0,13.2 20.8,14.6 C 20.5,12.4 21.3,10.6 23.0,9.2 C 19.6,7.8 16.2,8.6 14.2,10.1 L 13.3,8.1 Z",
+              "svg_viewbox_width": 24.0,
+              "svg_viewbox_height": 24.0
+            },
+            "color": {
+              "light": "#4338CA",
+              "dark": "#CBD5E1",
+              "alpha": 0.34
+            },
+            "glow_radius_dp": 12.0,
+            "trail_count": 0,
+            "trail_spacing": 0.025
+          },
+          {
+            "layer_type": "particle_emitter",
+            "id": "halloween_embers",
+            "plane": "foreground",
+            "count": 20,
+            "seed": 20261031,
+            "requires_animation": true,
+            "spawn_mode": "bottom",
+            "shape": {
+              "kind": "circle",
+              "width_dp": 3.2,
+              "height_dp": 3.2,
+              "corner_radius_dp": 2.0,
+              "star_points": 5,
+              "star_inner_ratio": 0.45,
+              "svg_viewbox_width": 24.0,
+              "svg_viewbox_height": 24.0
+            },
+            "radial_soft_edge": true,
+            "size_dp": {
+              "min": 1.4,
+              "max": 3.2
+            },
+            "alpha": {
+              "min": 0.2,
+              "max": 0.5
+            },
+            "fall_speed": {
+              "min": 0.012,
+              "max": 0.03
+            },
+            "sway_amplitude_dp": {
+              "min": 5.0,
+              "max": 14.0
+            },
+            "sway_speed": {
+              "min": 0.32,
+              "max": 0.78
+            },
+            "spin_deg_per_sec": {
+              "min": 0.0,
+              "max": 0.0
+            },
+            "twinkle_speed": {
+              "min": 0.8,
+              "max": 1.8
+            },
+            "edge_fade_ratio": 0.1,
+            "palette": [
+              {
+                "light": "#F97316",
+                "dark": "#FB923C",
+                "alpha": 1.0
+              },
+              {
+                "light": "#9333EA",
+                "dark": "#C084FC",
+                "alpha": 1.0
+              }
+            ]
+          },
+          {
             "layer_type": "vector_curve",
-            "id": "halloween_cobweb",
+            "id": "top_halloween_web_spider",
+            "plane": "foreground",
             "anchor": "top_inset",
-            "height_dp": 110.0,
+            "height_dp": 96.0,
+            "requires_animation": false,
             "curves": [
               {
                 "points": [
-                  { "x_ratio": 1.0, "y_dp": 0.0 },
-                  { "x_ratio": 0.72, "y_dp": 85.0, "cx1_ratio": 0.88, "cy1_dp": 32.0 }
+                  {
+                    "x_ratio": 1.0,
+                    "x_dp": 0.0,
+                    "y_ratio": 0.0,
+                    "y_dp": 0.0
+                  },
+                  {
+                    "x_ratio": 0.72,
+                    "x_dp": 0.0,
+                    "y_ratio": 0.0,
+                    "y_dp": 14.0
+                  }
                 ],
-                "stroke": { "color": { "light": "#6B7280", "dark": "#E5E7EB", "alpha": 0.25 }, "width_dp": 0.9 }
+                "closed": false,
+                "stroke": {
+                  "color": {
+                    "light": "#4B5563",
+                    "dark": "#CBD5E1",
+                    "alpha": 0.28
+                  },
+                  "width_dp": 0.75
+                }
               },
               {
                 "points": [
-                  { "x_ratio": 1.0, "y_dp": 0.0 },
-                  { "x_ratio": 0.84, "y_dp": 96.0 }
+                  {
+                    "x_ratio": 1.0,
+                    "x_dp": 0.0,
+                    "y_ratio": 0.0,
+                    "y_dp": 0.0
+                  },
+                  {
+                    "x_ratio": 0.78,
+                    "x_dp": 0.0,
+                    "y_ratio": 0.0,
+                    "y_dp": 44.0
+                  }
                 ],
-                "stroke": { "color": { "light": "#6B7280", "dark": "#E5E7EB", "alpha": 0.22 }, "width_dp": 0.85 }
-              }
-            ],
-            "attachments": [
+                "closed": false,
+                "stroke": {
+                  "color": {
+                    "light": "#4B5563",
+                    "dark": "#CBD5E1",
+                    "alpha": 0.28
+                  },
+                  "width_dp": 0.75
+                }
+              },
               {
-                "curve_index": 0,
-                "segment_index": 0,
-                "t": 0.35,
-                "crawl_motion": { "waveform": "ping_pong", "min": 0.18, "max": 0.88, "speed": 0.28, "hold_ends_ratio": 0.12 },
-                "auto_orient": true,
-                "shape": {
-                  "kind": "svg_path",
-                  "width_dp": 18.0,
-                  "height_dp": 18.0,
-                  "svg_path": "M12,8 C10,8 9,9.5 9,11 C9,12.5 10,14 12,14 C14,14 15,12.5 15,11 C15,9.5 14,8 12,8 Z M12,14 C9.5,14 8,16.2 8,18.5 C8,20.8 9.8,22 12,22 C14.2,22 16,20.8 16,18.5 C16,16.2 14.5,14 12,14 Z M9,10 L4,6 M9,12 L3,12 M9,14 L4,18 M10,16 L5,21 M15,10 L20,6 M15,12 L21,12 M15,14 L20,18 M14,16 L19,21",
-                  "svg_viewbox_width": 24.0,
-                  "svg_viewbox_height": 24.0
-                },
-                "color": { "light": "#1F2937", "dark": "#F3F4F6", "alpha": 0.9 }
+                "points": [
+                  {
+                    "x_ratio": 1.0,
+                    "x_dp": 0.0,
+                    "y_ratio": 0.0,
+                    "y_dp": 0.0
+                  },
+                  {
+                    "x_ratio": 0.88,
+                    "x_dp": 0.0,
+                    "y_ratio": 0.0,
+                    "y_dp": 68.0
+                  }
+                ],
+                "closed": false,
+                "stroke": {
+                  "color": {
+                    "light": "#4B5563",
+                    "dark": "#CBD5E1",
+                    "alpha": 0.28
+                  },
+                  "width_dp": 0.75
+                }
+              },
+              {
+                "points": [
+                  {
+                    "x_ratio": 1.0,
+                    "x_dp": 0.0,
+                    "y_ratio": 0.0,
+                    "y_dp": 0.0
+                  },
+                  {
+                    "x_ratio": 0.97,
+                    "x_dp": 0.0,
+                    "y_ratio": 0.0,
+                    "y_dp": 80.0
+                  }
+                ],
+                "closed": false,
+                "stroke": {
+                  "color": {
+                    "light": "#4B5563",
+                    "dark": "#CBD5E1",
+                    "alpha": 0.28
+                  },
+                  "width_dp": 0.7
+                }
+              },
+              {
+                "points": [
+                  {
+                    "x_ratio": 0.89,
+                    "x_dp": 0.0,
+                    "y_ratio": 0.0,
+                    "y_dp": 6.0
+                  },
+                  {
+                    "x_ratio": 0.91,
+                    "x_dp": 0.0,
+                    "y_ratio": 0.0,
+                    "y_dp": 20.0,
+                    "cx1_ratio": 0.91,
+                    "cy1_dp": 12.0
+                  },
+                  {
+                    "x_ratio": 0.95,
+                    "x_dp": 0.0,
+                    "y_ratio": 0.0,
+                    "y_dp": 30.0,
+                    "cx1_ratio": 0.94,
+                    "cy1_dp": 24.0
+                  },
+                  {
+                    "x_ratio": 0.99,
+                    "x_dp": 0.0,
+                    "y_ratio": 0.0,
+                    "y_dp": 35.0,
+                    "cx1_ratio": 0.98,
+                    "cy1_dp": 32.0
+                  }
+                ],
+                "closed": false,
+                "stroke": {
+                  "color": {
+                    "light": "#6B7280",
+                    "dark": "#CBD5E1",
+                    "alpha": 0.18
+                  },
+                  "width_dp": 0.65
+                }
+              },
+              {
+                "points": [
+                  {
+                    "x_ratio": 0.78,
+                    "x_dp": 0.0,
+                    "y_ratio": 0.0,
+                    "y_dp": 11.0
+                  },
+                  {
+                    "x_ratio": 0.83,
+                    "x_dp": 0.0,
+                    "y_ratio": 0.0,
+                    "y_dp": 35.0,
+                    "cx1_ratio": 0.83,
+                    "cy1_dp": 22.0
+                  },
+                  {
+                    "x_ratio": 0.91,
+                    "x_dp": 0.0,
+                    "y_ratio": 0.0,
+                    "y_dp": 54.0,
+                    "cx1_ratio": 0.89,
+                    "cy1_dp": 44.0
+                  },
+                  {
+                    "x_ratio": 0.98,
+                    "x_dp": 0.0,
+                    "y_ratio": 0.0,
+                    "y_dp": 62.0,
+                    "cx1_ratio": 0.96,
+                    "cy1_dp": 57.0
+                  }
+                ],
+                "closed": false,
+                "stroke": {
+                  "color": {
+                    "light": "#6B7280",
+                    "dark": "#CBD5E1",
+                    "alpha": 0.18
+                  },
+                  "width_dp": 0.65
+                }
+              },
+              {
+                "points": [
+                  {
+                    "x_ratio": 0.0,
+                    "x_dp": 0.0,
+                    "y_ratio": 0.0,
+                    "y_dp": 0.0
+                  },
+                  {
+                    "x_ratio": 0.18,
+                    "x_dp": 0.0,
+                    "y_ratio": 0.0,
+                    "y_dp": 14.0
+                  }
+                ],
+                "closed": false,
+                "stroke": {
+                  "color": {
+                    "light": "#4B5563",
+                    "dark": "#CBD5E1",
+                    "alpha": 0.28
+                  },
+                  "width_dp": 0.7
+                }
+              },
+              {
+                "points": [
+                  {
+                    "x_ratio": 0.0,
+                    "x_dp": 0.0,
+                    "y_ratio": 0.0,
+                    "y_dp": 0.0
+                  },
+                  {
+                    "x_ratio": 0.11,
+                    "x_dp": 0.0,
+                    "y_ratio": 0.0,
+                    "y_dp": 38.0
+                  }
+                ],
+                "closed": false,
+                "stroke": {
+                  "color": {
+                    "light": "#4B5563",
+                    "dark": "#CBD5E1",
+                    "alpha": 0.28
+                  },
+                  "width_dp": 0.7
+                }
+              },
+              {
+                "points": [
+                  {
+                    "x_ratio": 0.12,
+                    "x_dp": 0.0,
+                    "y_ratio": 0.0,
+                    "y_dp": 9.0
+                  },
+                  {
+                    "x_ratio": 0.07,
+                    "x_dp": 0.0,
+                    "y_ratio": 0.0,
+                    "y_dp": 24.0,
+                    "cx1_ratio": 0.08,
+                    "cy1_dp": 15.0
+                  }
+                ],
+                "closed": false,
+                "stroke": {
+                  "color": {
+                    "light": "#6B7280",
+                    "dark": "#CBD5E1",
+                    "alpha": 0.18
+                  },
+                  "width_dp": 0.65
+                }
               }
             ],
+            "attachments": [],
             "actors": [
               {
-                "anchor_x_ratio": 0.14,
+                "anchor_x_ratio": 0.042,
+                "anchor_x_dp": 0.0,
+                "anchor_y_ratio": 0.0,
                 "anchor_y_dp": 0.0,
-                "tether_stroke": { "color": { "light": "#6B7280", "dark": "#E5E7EB", "alpha": 0.35 }, "width_dp": 0.9 },
-                "drop_motion": { "waveform": "ping_pong", "min": 16.0, "max": 64.0, "speed": 0.22, "hold_ends_ratio": 0.18 },
-                "sway_motion": { "waveform": "sine", "min": -8.0, "max": 8.0, "speed": 1.4 },
+                "tether_stroke": {
+                  "color": {
+                    "light": "#4B5563",
+                    "dark": "#E2E8F0",
+                    "alpha": 0.3
+                  },
+                  "width_dp": 0.7
+                },
+                "drop_dp": 0.0,
+                "drop_motion": {
+                  "waveform": "ping_pong",
+                  "min": 24.0,
+                  "max": 64.0,
+                  "speed": 0.14,
+                  "phase": 0.0,
+                  "hold_ends_ratio": 0.28
+                },
+                "bob_x_dp": 0.0,
+                "angle_deg": 0.0,
+                "sway_motion": {
+                  "waveform": "sine",
+                  "min": -4.0,
+                  "max": 4.0,
+                  "speed": 0.95,
+                  "phase": 0.0,
+                  "hold_ends_ratio": 0.0
+                },
+                "scale": 1.0,
                 "shape": {
                   "kind": "svg_path",
-                  "width_dp": 16.0,
-                  "height_dp": 16.0,
-                  "svg_path": "M12,8 C10,8 9,9.5 9,11 C9,12.5 10,14 12,14 C14,14 15,12.5 15,11 C15,9.5 14,8 12,8 Z M12,14 C9.5,14 8,16.2 8,18.5 C8,20.8 9.8,22 12,22 C14.2,22 16,20.8 16,18.5 C16,16.2 14.5,14 12,14 Z M9,10 L4,6 M9,12 L3,12 M9,14 L4,18 M10,16 L5,21 M15,10 L20,6 M15,12 L21,12 M15,14 L20,18 M14,16 L19,21",
+                  "width_dp": 15.0,
+                  "height_dp": 15.0,
+                  "corner_radius_dp": 2.0,
+                  "star_points": 5,
+                  "star_inner_ratio": 0.45,
+                  "svg_path": "M 12,10.8 C 8.8,10.8 7.3,13.0 7.3,15.8 C 7.3,18.7 9.4,20.8 12,20.8 C 14.6,20.8 16.7,18.7 16.7,15.8 C 16.7,13.0 15.2,10.8 12,10.8 Z M 12,7.4 C 10.1,7.4 9.0,8.7 9.0,10.2 C 9.0,11.6 10.1,12.5 12,12.5 C 13.9,12.5 15.0,11.6 15.0,10.2 C 15.0,8.7 13.9,7.4 12,7.4 Z M 9.9,9.6 L 6.0,5.2 L 3.4,1.6 L 4.6,0.9 L 7.3,4.4 L 10.7,8.8 Z M 8.9,11.4 L 3.8,8.3 L 0.9,11.8 L 2.0,12.8 L 4.6,10.0 L 8.9,12.6 Z M 8.2,13.7 L 3.2,13.5 L 1.0,18.0 L 2.2,18.7 L 4.3,14.9 L 8.4,14.9 Z M 9.4,16.1 L 5.6,18.6 L 4.4,22.8 L 5.7,23.2 L 6.9,19.4 L 10.2,17.0 Z M 14.1,9.6 L 18.0,5.2 L 20.6,1.6 L 19.4,0.9 L 16.7,4.4 L 13.3,8.8 Z M 15.1,11.4 L 20.2,8.3 L 23.1,11.8 L 22.0,12.8 L 19.4,10.0 L 15.1,12.6 Z M 15.8,13.7 L 20.8,13.5 L 23.0,18.0 L 21.8,18.7 L 19.7,14.9 L 15.6,14.9 Z M 14.6,16.1 L 18.4,18.6 L 19.6,22.8 L 18.3,23.2 L 17.1,19.4 L 13.8,17.0 Z",
                   "svg_viewbox_width": 24.0,
                   "svg_viewbox_height": 24.0
                 },
-                "color": { "light": "#1F2937", "dark": "#FB923C", "alpha": 0.92 }
+                "color": {
+                  "light": "#1F2937",
+                  "dark": "#FB923C",
+                  "alpha": 0.92
+                },
+                "glow_radius_dp": 7.0
+              },
+              {
+                "anchor_x_ratio": 0.952,
+                "anchor_x_dp": 0.0,
+                "anchor_y_ratio": 0.0,
+                "anchor_y_dp": 0.0,
+                "tether_stroke": {
+                  "color": {
+                    "light": "#4B5563",
+                    "dark": "#E2E8F0",
+                    "alpha": 0.28
+                  },
+                  "width_dp": 0.7
+                },
+                "drop_dp": 0.0,
+                "drop_motion": {
+                  "waveform": "ping_pong",
+                  "min": 38.0,
+                  "max": 82.0,
+                  "speed": 0.11,
+                  "phase": 1.4,
+                  "hold_ends_ratio": 0.22
+                },
+                "bob_x_dp": 0.0,
+                "angle_deg": 0.0,
+                "sway_motion": {
+                  "waveform": "sine",
+                  "min": -3.5,
+                  "max": 3.5,
+                  "speed": 0.85,
+                  "phase": 0.6,
+                  "hold_ends_ratio": 0.0
+                },
+                "scale": 1.0,
+                "shape": {
+                  "kind": "svg_path",
+                  "width_dp": 15.0,
+                  "height_dp": 15.0,
+                  "corner_radius_dp": 2.0,
+                  "star_points": 5,
+                  "star_inner_ratio": 0.45,
+                  "svg_path": "M 12,10.8 C 8.8,10.8 7.3,13.0 7.3,15.8 C 7.3,18.7 9.4,20.8 12,20.8 C 14.6,20.8 16.7,18.7 16.7,15.8 C 16.7,13.0 15.2,10.8 12,10.8 Z M 12,7.4 C 10.1,7.4 9.0,8.7 9.0,10.2 C 9.0,11.6 10.1,12.5 12,12.5 C 13.9,12.5 15.0,11.6 15.0,10.2 C 15.0,8.7 13.9,7.4 12,7.4 Z M 9.9,9.6 L 6.0,5.2 L 3.4,1.6 L 4.6,0.9 L 7.3,4.4 L 10.7,8.8 Z M 8.9,11.4 L 3.8,8.3 L 0.9,11.8 L 2.0,12.8 L 4.6,10.0 L 8.9,12.6 Z M 8.2,13.7 L 3.2,13.5 L 1.0,18.0 L 2.2,18.7 L 4.3,14.9 L 8.4,14.9 Z M 9.4,16.1 L 5.6,18.6 L 4.4,22.8 L 5.7,23.2 L 6.9,19.4 L 10.2,17.0 Z M 14.1,9.6 L 18.0,5.2 L 20.6,1.6 L 19.4,0.9 L 16.7,4.4 L 13.3,8.8 Z M 15.1,11.4 L 20.2,8.3 L 23.1,11.8 L 22.0,12.8 L 19.4,10.0 L 15.1,12.6 Z M 15.8,13.7 L 20.8,13.5 L 23.0,18.0 L 21.8,18.7 L 19.7,14.9 L 15.6,14.9 Z M 14.6,16.1 L 18.4,18.6 L 19.6,22.8 L 18.3,23.2 L 17.1,19.4 L 13.8,17.0 Z",
+                  "svg_viewbox_width": 24.0,
+                  "svg_viewbox_height": 24.0
+                },
+                "color": {
+                  "light": "#1F2937",
+                  "dark": "#E2E8F0",
+                  "alpha": 0.9
+                },
+                "glow_radius_dp": 6.0
               }
             ]
           }
@@ -330,32 +1656,64 @@
         "headwear": {
           "id": "witch_hat",
           "offset_x_ratio": 0.0,
-          "offset_y_ratio": 0.06,
+          "offset_y_ratio": 0.0,
           "width_ratio": 1.0,
           "height_ratio": 1.0,
-          "angle_deg": -4.0,
+          "angle_deg": 0.0,
           "parts": [
             {
               "shape": {
                 "kind": "svg_path",
                 "width_dp": 24.0,
                 "height_dp": 24.0,
-                "svg_path": "M 7.5,18.5 C 9,12 10.5,7 9,3.5 C 12.5,5.5 16,11.5 17.5,18.5 Z M 3,19 Q 12.5,16.5 22,19 Q 12.5,21.5 3,19 Z",
+                "corner_radius_dp": 2.0,
+                "star_points": 5,
+                "star_inner_ratio": 0.45,
+                "svg_path": "M 6.0,21.4 C 7.2,13.6 7.0,7.2 3.4,3.4 C 9.2,4.4 15.2,10.6 18.0,21.4 Z M 1.0,21.6 Q 12.0,19.0 23.0,21.6 Q 12.0,24.2 1.0,21.6 Z",
                 "svg_viewbox_width": 24.0,
                 "svg_viewbox_height": 24.0
               },
-              "color": { "light": "#312E81", "dark": "#5B21B6" }
+              "color": {
+                "light": "#312E81",
+                "dark": "#6D28D9",
+                "alpha": 1.0
+              }
             },
             {
               "shape": {
                 "kind": "svg_path",
                 "width_dp": 24.0,
                 "height_dp": 24.0,
-                "svg_path": "M 8.1,16.3 L 16.9,16.3 L 17.3,18.3 L 7.7,18.3 Z",
+                "corner_radius_dp": 2.0,
+                "star_points": 5,
+                "star_inner_ratio": 0.45,
+                "svg_path": "M 6.5,18.2 L 17.5,18.2 L 18.1,20.4 L 5.9,20.4 Z",
                 "svg_viewbox_width": 24.0,
                 "svg_viewbox_height": 24.0
               },
-              "color": { "light": "#EA580C", "dark": "#FB923C" }
+              "color": {
+                "light": "#EA580C",
+                "dark": "#FB923C",
+                "alpha": 1.0
+              }
+            },
+            {
+              "shape": {
+                "kind": "svg_path",
+                "width_dp": 24.0,
+                "height_dp": 24.0,
+                "corner_radius_dp": 2.0,
+                "star_points": 5,
+                "star_inner_ratio": 0.45,
+                "svg_path": "M 10.6,18.0 H 13.8 V 20.6 H 10.6 Z",
+                "svg_viewbox_width": 24.0,
+                "svg_viewbox_height": 24.0
+              },
+              "color": {
+                "light": "#D97706",
+                "dark": "#FBBF24",
+                "alpha": 1.0
+              }
             }
           ]
         }
