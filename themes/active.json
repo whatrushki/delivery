@@ -6,7 +6,7 @@
       "id": "christmas_new_year",
       "title": "Новогоднее оформление",
       "priority": 10,
-      "revision": 7,
+      "revision": 9,
       "recurring_window": {
         "start_month": 12,
         "start_day": 1,
@@ -15,65 +15,6 @@
       },
       "scene": {
         "layers": [
-          {
-            "layer_type": "ambient_glow",
-            "id": "winter_aurora_glow",
-            "plane": "background",
-            "requires_animation": false,
-            "orbs": [
-              {
-                "x_ratio": 0.22,
-                "y_ratio": 0.06,
-                "radius_ratio": 0.85,
-                "color": {
-                  "light": "#7DD3FC",
-                  "dark": "#38BDF8",
-                  "alpha": 0.13
-                },
-                "drift_x_ratio": 0.08,
-                "drift_y_ratio": 0.03,
-                "drift_speed": 0.16,
-                "pulse_min": 0.72,
-                "pulse_max": 1.0,
-                "pulse_speed": 0.35,
-                "phase": 0.0
-              },
-              {
-                "x_ratio": 0.82,
-                "y_ratio": 0.14,
-                "radius_ratio": 0.72,
-                "color": {
-                  "light": "#FCD34D",
-                  "dark": "#F59E0B",
-                  "alpha": 0.08
-                },
-                "drift_x_ratio": 0.06,
-                "drift_y_ratio": 0.02,
-                "drift_speed": 0.12,
-                "pulse_min": 0.72,
-                "pulse_max": 1.0,
-                "pulse_speed": 0.35,
-                "phase": 2.1
-              },
-              {
-                "x_ratio": 0.55,
-                "y_ratio": 0.92,
-                "radius_ratio": 0.78,
-                "color": {
-                  "light": "#A5B4FC",
-                  "dark": "#6366F1",
-                  "alpha": 0.1
-                },
-                "drift_x_ratio": 0.07,
-                "drift_y_ratio": 0.02,
-                "drift_speed": 0.14,
-                "pulse_min": 0.72,
-                "pulse_max": 1.0,
-                "pulse_speed": 0.35,
-                "phase": 4.2
-              }
-            ]
-          },
           {
             "layer_type": "flyby",
             "id": "winter_shooting_star",
@@ -118,16 +59,16 @@
               "svg_viewbox_height": 24.0
             },
             "color": {
-              "light": "#38BDF8",
-              "dark": "#FFFBEB",
-              "alpha": 0.9
+              "light": "#52525B",
+              "dark": "#FFFFFF",
+              "alpha": 0.85
             },
             "glow_radius_dp": 12.0,
             "trail_count": 12,
             "trail_color": {
-              "light": "#7DD3FC",
-              "dark": "#BAE6FD",
-              "alpha": 0.72
+              "light": "#A1A1AA",
+              "dark": "#E4E4E7",
+              "alpha": 0.65
             },
             "trail_spacing": 0.011
           },
@@ -193,6 +134,7 @@
             "plane": "foreground",
             "anchor": "top_inset",
             "height_dp": 30.0,
+            "tile_width_dp": 420.0,
             "requires_animation": false,
             "curves": [
               {
