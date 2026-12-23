@@ -1009,7 +1009,7 @@
       "id": "halloween",
       "title": "Хэллоуинское оформление",
       "priority": 10,
-      "revision": 7,
+      "revision": 8,
       "recurring_window": {
         "start_month": 10,
         "start_day": 25,
@@ -1540,7 +1540,7 @@
                 "glow_radius_dp": 7.0
               },
               {
-                "anchor_x_ratio": 0.952,
+                "anchor_x_ratio": 0.974,
                 "anchor_x_dp": 0.0,
                 "anchor_y_ratio": 0.0,
                 "anchor_y_dp": 0.0,
@@ -1555,8 +1555,8 @@
                 "drop_dp": 0.0,
                 "drop_motion": {
                   "waveform": "ping_pong",
-                  "min": 38.0,
-                  "max": 82.0,
+                  "min": 10.0,
+                  "max": 26.0,
                   "speed": 0.11,
                   "phase": 1.4,
                   "hold_ends_ratio": 0.22
@@ -1565,8 +1565,8 @@
                 "angle_deg": 0.0,
                 "sway_motion": {
                   "waveform": "sine",
-                  "min": -3.5,
-                  "max": 3.5,
+                  "min": -3.0,
+                  "max": 3.0,
                   "speed": 0.85,
                   "phase": 0.6,
                   "hold_ends_ratio": 0.0
@@ -1574,8 +1574,8 @@
                 "scale": 1.0,
                 "shape": {
                   "kind": "svg_path",
-                  "width_dp": 15.0,
-                  "height_dp": 15.0,
+                  "width_dp": 14.0,
+                  "height_dp": 14.0,
                   "corner_radius_dp": 2.0,
                   "star_points": 5,
                   "star_inner_ratio": 0.45,
